@@ -27,19 +27,15 @@ export interface IBuyer {
   address: string;
 };
 
-export interface Errors {
-  payment?: string;
-  email?: string;
-  phone?: string;
-  address?: string;
-};
+export type Errors = Partial<Record<keyof IBuyer, string>>;
 
 export interface IProductsResponse {
   total: number;
   items: IProduct[];
 };
 
-export interface IOrder extends IBuyer {
+export interface IOrder extends Omit<IBuyer, 'payment'> {
+  payment: TPayment;
   total: number;
   items: string[];
 };

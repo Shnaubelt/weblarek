@@ -17,7 +17,20 @@ console.log('Массив товаров из каталога: ', productsModel
 
 
 const basketModel = new Basket();
-console.log('1. Начальное содержимое корзины:', basketModel.getItems());
+
+const product = productsModel .getProductById('c101ab44-ed99-4a54-990d-47aa2bb4e7d9');
+console.log('Товар по ID:', product);
+if (product) {
+  productsModel.setSelectedProduct(product);
+  console.log('Товар установлен как выбранный');
+} else {
+  console.log('Товар не найден');
+};
+const selected = productsModel.getSelectedProduct();
+console.log('Текущий выбранный товар:', selected);
+console.log('Совпадает ли с установленным?', selected === product);
+
+console.log('Начальное содержимое корзины:', basketModel.getItems()); 
 
 const firstProduct = productsModel.getItems()[0];
 const secondProduct = productsModel.getItems()[1];
@@ -29,7 +42,7 @@ console.log('3. Корзина после добавления второго т
 console.log('4. Количество товаров:', basketModel.getItemCount());
 console.log('5. Общая стоимость:', basketModel.getTotalPrice());
 console.log('6. Есть ли первый товар в корзине:', basketModel.hasItem(firstProduct.id));
-basketModel.removeItem(firstProduct);
+basketModel.removeItem(firstProduct.id);
 console.log('7. Корзина после удаления:', basketModel.getItems());
 basketModel.clearBasket();
 console.log('8. Корзина после очистки:', basketModel.getItems());

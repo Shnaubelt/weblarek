@@ -5,11 +5,15 @@ export class Products {
   private selectedProduct: IProduct | null = null;
 
   getItems(): IProduct[] {
-    return this.items;
+    return [...this.items];
   }
 
   setItems(items: IProduct[]): void {
-    this.items = items;
+    this.items = [...items];
+    if (this.selectedProduct) {
+      this.selectedProduct =
+        this.items.find(item => item.id === this.selectedProduct?.id) ?? null;
+    }
   }
 
   getProductById(id: string): IProduct | null {

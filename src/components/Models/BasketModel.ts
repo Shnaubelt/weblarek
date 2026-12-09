@@ -4,15 +4,15 @@ export class Basket {
   private items: IProduct[] = [];
 
   getItems(): IProduct[] {
-    return this.items;
+    return [...this.items];
   }
 
   addItem(product: IProduct): void {
     this.items.push(product);
   }
 
-  removeItem(product: IProduct): void {
-    const indexToRemove = this.items.findIndex((item) => item.id === product.id);
+  removeItem(id: string): void {
+    const indexToRemove = this.items.findIndex((item) => item.id === id);
     if (indexToRemove !== -1) {
       this.items.splice(indexToRemove, 1);
     };

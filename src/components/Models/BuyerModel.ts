@@ -2,9 +2,9 @@ import { TPayment, IBuyer, Errors } from "../../types/index";
 
 export class Buyer {
   private payment: TPayment | null = null;
-  private address: string | null = '';
-  private phone: string | null = '';
-  private email: string | null = '';
+  private address: string = '';
+  private phone: string = '';
+  private email: string = '';
 
   setData(data: Partial<IBuyer>): void {
     if (data.payment !== undefined) this.payment = data.payment;
@@ -22,7 +22,7 @@ export class Buyer {
     };
   }
 
-  clearData() {
+  clearData(): void {
     this.payment = null;
     this.address = '';
     this.phone = '';
@@ -36,15 +36,15 @@ export class Buyer {
       errors.payment = 'Не выбран вид оплаты';
     }
 
-    if (!this.address) {
+    if (!this.address.trim()) {
       errors.address = 'Укажите адрес';
     }
 
-    if (!this.phone) {
+    if (!this.phone.trim()) {
       errors.phone = 'Укажите телефон';
     }
 
-    if (!this.email) {
+    if (!this.email.trim()) {
       errors.email = 'Укажите email';
     }
 

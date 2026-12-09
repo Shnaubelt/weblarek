@@ -100,7 +100,7 @@ Presenter - презентер содержит основную логику п
 
 ##### Данные
 
-Интерфейс товара:
+##### Интерфейс товара:
 `interface IProduct {
   id: string;
   description: string;
@@ -110,25 +110,50 @@ Presenter - презентер содержит основную логику п
   price: number | null;
 }`
 
-Интерфейс покупателя:
+##### Интерфейс покупателя:
 `interface IBuyer {
-  payment: TPayment;
+  payment: TPayment | null;
   email: string;
   phone: string;
   address: string;
 }`
+
+##### Интерфейс ответа сервера с товарами:
+`interface IProductsResponse {
+  total: number;
+  items: IProduct[];
+}`
+
+##### Интерфейс заказа:
+`interface IOrder extends Omit<IBuyer, 'payment'> {
+  payment: TPayment;
+  total: number;
+  items: string[];
+}`
+
+##### Интерфейс ответа сервера после оформления заказа:
+`interface IOrderResponse {
+  id: string;
+  total: number;
+}`
+
+##### Тип оплаты:
+`type TPayment = "card" | "cash"` — допустимые способы оплаты.
+
+##### Тип ошибок валидации:
+`type Errors = Partial<Record<keyof IBuyer, string>>` — тип формирует сообщения об ошибках на основе ключей интерфейса IBuyer.
 
 ###### Модели данных
 
 ###### Класс Products (хранение товаров, которые можно купить в приложении)
 
 Поля:
-`items` — хранит массив всех товаров. 
-`selectedProduct` — хранит товар, выбранный для подробного отображения. 
+`items: IProduct[] = []` — хранит массив всех товаров. 
+`selectedProduct: IProduct | null = null` — хранит товар, выбранный для подробного отображения. 
 
 Методы:
-`getItems(): IProduct[]` — получение массива всех товаров (items).
-`setItems(items: IProduct[]): void` — принимает массив товаров и сохраняет его в поле `items`.
+`getItems(): IProduct[]` — получение копии массива всех товаров (items).
+`setItems(items: IProduct[]): void` — принимает массив товаров и сохраняет его копию в поле `items`, а также обновляет выбранный товар.
 `getProductById(id: string): IProduct | null` — ищет товар по ID в массиве items.
 `getSelectedProduct(): IProduct | null` — возвращает товар из поля `selectedProduct`.
 `setSelectedProduct(product: IProduct): void` — сохраняет переданный товар в поле `selectedProduct`.
@@ -136,12 +161,12 @@ Presenter - презентер содержит основную логику п
 ###### Класс Basket (хранение товаров, которые пользователь выбрал для покупки)
 
 Поля:
-`items: IProduct[]` — массив товаров, выбранных покупателем для покупки.
+`items: IProduct[] = []` — массив товаров, выбранных покупателем для покупки.
 
 Методы:
-`getItems(): IProduct[]` — получение массива товаров, которые находятся в корзине.
+`getItems(): IProduct[]` — получение копии массива товаров, которые находятся в корзине.
 `addItem(product: IProduct): void` — добавление товара, который был получен в параметре, в массив корзины.
-`removeItem(product: IProduct): void` — удаление товара, полученного в параметре из массива корзины.
+`removeItem(id: string): void` — удаление товара, полученного в параметре из массива корзины.
 `clearBasket(): void` — очистка корзины.
 `getItemCount(): number` — получение количества товаров в корзине.
 `getTotalPrice(): number` — получение стоимости всех товаров в корзине.
@@ -150,15 +175,15 @@ Presenter - презентер содержит основную логику п
 ###### Класс Buyer (данные покупателя, которые тот должен указать при оформлении заказа)
 
 Поля:
-`payment: TPayment` — вид оплаты.
-`address: string` — адрес.
-`phone: string` — телефон.
-`email: string` — email.
+`payment: TPayment | null = null` — вид оплаты.
+`address: string = ''` — адрес.
+`phone: string = ''` — телефон.
+`email: string = ''` — email.
 
 Методы:
 `setData(data: Partial<IBuyer>): void` — сохранение данных покупателя.
 `getData(): IBuyer` — получение всех данных покупателя.
-`clearData()` — очистка данных покупателя.
+`clearData(): void` — очистка данных покупателя.
 `validateData(): Errors` — валидация данных.
 
 ###### Слой коммуникации
@@ -168,11 +193,8 @@ Presenter - презентер содержит основную логику п
 Использует композицию, чтобы выполнить запрос на сервер с помощью метода get класса Api и будет получать с сервера объект с массивом товаров.
 
 Конструктор:
-`constructor(api: IApi)` — принимает экземпляр класса Api.
-
-Поля:
-`api: IApi` — хранит объект интерфейса IApi.
+`constructor(private api: IApi)` — принимает экземпляр класса Api.
 
 Методы:
-`getProducts(): Promise<IProductsResponse>` — делает GET-запрос к эндпоинту `/product` через метод `api.get()`.
-`createOrder(order: IOrder): Promise<IOrderResponse>` — делает POST-запрос к эндпоинту `/order` через метод `api.post()`.
+`getProducts(): Promise<IProductsResponse>` — делает GET-запрос к эндпоинту `/product/` через метод `api.get()`.
+`createOrder(order: IOrder): Promise<IOrderResponse>` — делает POST-запрос к эндпоинту `/order/` через метод `api.post()`.
