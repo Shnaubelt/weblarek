@@ -98,3 +98,81 @@ Presenter - презентер содержит основную логику п
 `emit<T extends object>(event: string, data?: T): void` - инициализация события. При вызове события в метод передается название события и объект с данными, который будет использован как аргумент для вызова обработчика.  
 `trigger<T extends object>(event: string, context?: Partial<T>): (data: T) => void` - возвращает функцию, при вызове которой инициализируется требуемое в параметрах событие с передачей в него данных из второго параметра.
 
+##### Данные
+
+Интерфейс товара:
+`interface IProduct {
+  id: string;
+  description: string;
+  image: string;
+  title: string;
+  category: string;
+  price: number | null;
+}`
+
+Интерфейс покупателя:
+`interface IBuyer {
+  payment: TPayment;
+  email: string;
+  phone: string;
+  address: string;
+}`
+
+###### Модели данных
+
+###### Класс Products (хранение товаров, которые можно купить в приложении)
+
+Поля:
+`items` — хранит массив всех товаров. 
+`selectedProduct` — хранит товар, выбранный для подробного отображения. 
+
+Методы:
+`getItems(): IProduct[]` — получение массива всех товаров (items).
+`setItems(items: IProduct[]): void` — принимает массив товаров и сохраняет его в поле `items`.
+`getProductById(id: string): IProduct | null` — ищет товар по ID в массиве items.
+`getSelectedProduct(): IProduct | null` — возвращает товар из поля `selectedProduct`.
+`setSelectedProduct(product: IProduct): void` — сохраняет переданный товар в поле `selectedProduct`.
+
+###### Класс Basket (хранение товаров, которые пользователь выбрал для покупки)
+
+Поля:
+`items: IProduct[]` — массив товаров, выбранных покупателем для покупки.
+
+Методы:
+`getItems(): IProduct[]` — получение массива товаров, которые находятся в корзине.
+`addItem(product: IProduct): void` — добавление товара, который был получен в параметре, в массив корзины.
+`removeItem(product: IProduct): void` — удаление товара, полученного в параметре из массива корзины.
+`clearBasket(): void` — очистка корзины.
+`getItemCount(): number` — получение количества товаров в корзине.
+`getTotalPrice(): number` — получение стоимости всех товаров в корзине.
+`hasItem(id: string): boolean` — проверка наличия товара в корзине по его id, полученного в параметр метода.
+
+###### Класс Buyer (данные покупателя, которые тот должен указать при оформлении заказа)
+
+Поля:
+`payment: TPayment` — вид оплаты.
+`address: string` — адрес.
+`phone: string` — телефон.
+`email: string` — email.
+
+Методы:
+`setData(data: Partial<IBuyer>): void` — сохранение данных покупателя.
+`getData(): IBuyer` — получение всех данных покупателя.
+`clearData()` — очистка данных покупателя.
+`validateData(): Errors` — валидация данных.
+
+###### Слой коммуникации
+
+###### Класс Communication
+
+Использует композицию, чтобы выполнить запрос на сервер с помощью метода get класса Api и будет получать с сервера объект с массивом товаров.
+
+Конструктор:
+`constructor(api: IApi)` — принимает экземпляр класса Api.
+
+Поля:
+`api: IApi` — хранит объект интерфейса IApi.
+
+Методы:
+`getProducts(): Promise<IProductsResponse>` — делает GET-запрос к эндпоинту `/product` через метод `api.get()`.
+`createOrder(order: IOrder): Promise<IOrderResponse>` — делает POST-запрос к эндпоинту `/order` через метод `api.post()`.
