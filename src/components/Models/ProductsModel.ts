@@ -1,8 +1,11 @@
 import { IProduct } from "../../types/index";
+import { IEvents } from '../base/Events';
 
 export class Products {
   private items: IProduct[] = [];
   private selectedProduct: IProduct | null = null;
+
+  constructor(protected events: IEvents) {}
 
   getItems(): IProduct[] {
     return [...this.items];
@@ -14,6 +17,7 @@ export class Products {
       this.selectedProduct =
         this.items.find(item => item.id === this.selectedProduct?.id) ?? null;
     }
+    this.events.emit('products:changed');
   }
 
   getProductById(id: string): IProduct | null {
@@ -26,5 +30,6 @@ export class Products {
 
   setSelectedProduct(product: IProduct): void {
     this.selectedProduct = product;
+    this.events.emit('product:selected');
   }
 }

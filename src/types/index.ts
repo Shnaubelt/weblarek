@@ -44,3 +44,75 @@ export interface IOrderResponse {
   id: string;
   total: number;
 };
+
+
+export interface IHeader {
+    counter: number;
+}
+export interface IHeaderActions {
+    onBasketClick?: () => void;
+}
+
+
+export interface IGallery {
+    catalog: HTMLElement[];
+}
+
+
+export interface IModal {
+    content: HTMLElement;
+}
+export interface IModalActions {
+    onClose?: () => void;
+}
+
+
+export type TBaseCard = Pick<IProduct, 'title' | 'price'>;
+export type TCatalogCard = TBaseCard & Pick<IProduct, 'image' | 'category'>;
+export type TModelCard = TBaseCard & Pick<IProduct, 'image' | 'category' | 'description'> & {
+    buttonText: string;
+    buttonDisabled: boolean;
+};
+export type TCardBasket = TBaseCard & {
+  index: number;
+}
+export interface ICardActions {
+    onClick: (event: MouseEvent) => void;
+}
+
+
+export interface IBaseForm {
+  buttonDisabled: boolean;
+  error: string;
+}
+export type TOrderForm = IBaseForm & Pick<IBuyer, 'payment' | 'address'>;
+export type TContactsForm = IBaseForm & Pick<IBuyer, 'email' | 'phone'>;
+export interface IFormActions {
+  onSubmit?: () => void;
+}
+export interface IOrderFormActions extends IFormActions {
+  onPaymentChange?: (payment: TPayment) => void;
+  onAddressChange?: (address: string) => void;
+}
+export interface IContactsFormActions extends IFormActions {
+    onEmailChange?: (email: string) => void;
+    onPhoneChange?: (phone: string) => void;
+}
+
+
+export interface IBasket {
+    items: HTMLElement[];
+    total: number;
+    buttonDisabled: boolean;
+}
+export interface IBasketActions {
+    onOrder?: () => void;
+}
+
+
+export interface ISuccess {
+    total: number;
+}
+export interface ISuccessActions {
+    onClose?: () => void;
+}

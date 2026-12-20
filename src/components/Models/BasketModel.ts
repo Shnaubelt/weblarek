@@ -1,7 +1,10 @@
 import { IProduct } from "../../types/index";
+import { IEvents } from '../base/Events';
 
 export class Basket {
   private items: IProduct[] = [];
+
+  constructor(protected events: IEvents) {}
 
   getItems(): IProduct[] {
     return [...this.items];
@@ -9,17 +12,20 @@ export class Basket {
 
   addItem(product: IProduct): void {
     this.items.push(product);
+    this.events.emit('basket:changed');
   }
 
   removeItem(id: string): void {
     const indexToRemove = this.items.findIndex((item) => item.id === id);
     if (indexToRemove !== -1) {
       this.items.splice(indexToRemove, 1);
+      this.events.emit('basket:changed');
     };
   }
 
   clearBasket(): void {
     this.items = [];
+    this.events.emit('basket:changed');
   }
 
   getItemCount(): number {
