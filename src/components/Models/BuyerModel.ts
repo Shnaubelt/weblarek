@@ -1,7 +1,7 @@
 import { TPayment, IBuyer, Errors } from "../../types/index";
 import { IEvents } from '../base/Events';
 
-export class Buyer {
+export class BuyerModel {
   private payment: TPayment | null = null;
   private address: string = '';
   private phone: string = '';

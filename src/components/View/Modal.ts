@@ -1,12 +1,12 @@
 import { Component } from "../base/Component";
 import { ensureElement } from "../../utils/utils";
-import { IModal, IModalActions } from "../../types/index";
+import { IModal } from "../../types/index";
 
 export class Modal extends Component<IModal> {
   protected modalCloseButton: HTMLButtonElement;
   protected contentElement: HTMLElement;
 
-  constructor(container: HTMLElement, actions?: IModalActions) {
+  constructor(container: HTMLElement) {
     super(container);
 
     this.modalCloseButton = ensureElement<HTMLButtonElement>(
@@ -20,13 +20,11 @@ export class Modal extends Component<IModal> {
 
     this.modalCloseButton.addEventListener("click", () => {
       this.closeModal();
-      actions?.onClose?.();
     });
 
     this.container.addEventListener("click", (event: MouseEvent) => {
       if (event.target === this.container) {
         this.closeModal();
-        this.actions?.onClose?.();
       }
     });
   }

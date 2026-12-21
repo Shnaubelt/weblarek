@@ -1,5 +1,5 @@
 import { BaseForm } from './BaseForm';
-import { TPayment, TOrderForm, IOrderFormActions } from '../../types/index';
+import { IBuyer, TOrderForm, IOrderFormActions } from '../../types/index';
 import { ensureElement } from '../../utils/utils';
 
 export class OrderForm extends BaseForm<TOrderForm> {
@@ -28,7 +28,7 @@ export class OrderForm extends BaseForm<TOrderForm> {
         });
     }
 
-    set payment(value: TPayment | '') {
+    set payment(value: IBuyer['payment']) {
       this.cardButton.classList.toggle('button_alt-active', value === 'card');
       this.cashButton.classList.toggle('button_alt-active', value === 'cash');
     }

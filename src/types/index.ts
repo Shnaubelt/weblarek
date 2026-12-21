@@ -62,9 +62,9 @@ export interface IGallery {
 export interface IModal {
     content: HTMLElement;
 }
-export interface IModalActions {
+/*export interface IModalActions {
     onClose?: () => void;
-}
+}*/
 
 
 export type TBaseCard = Pick<IProduct, 'title' | 'price'>;

@@ -10,7 +10,7 @@ export abstract class BaseForm<T extends IBaseForm> extends Component<T> {
   constructor(container: HTMLElement, actions?: IFormActions) {
     super(container);
 
-    this.submitButton = ensureElement<HTMLElement>('.button[type="submit"]', this.container);
+    this.submitButton = ensureElement<HTMLButtonElement>('.button[type="submit"]', this.container);
     this.errorForm = ensureElement<HTMLElement>('.form__errors', this.container);
 
     this.container.addEventListener('submit', (event) => {

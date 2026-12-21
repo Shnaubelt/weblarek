@@ -1,7 +1,7 @@
 import { IProduct } from "../../types/index";
 import { IEvents } from '../base/Events';
 
-export class Basket {
+export class BasketModel {
   private items: IProduct[] = [];
 
   constructor(protected events: IEvents) {}
