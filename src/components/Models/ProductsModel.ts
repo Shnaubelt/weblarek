@@ -1,5 +1,5 @@
 import { IProduct } from "../../types/index";
-import { IEvents } from '../base/Events';
+import { IEvents } from "../base/Events";
 
 export class ProductsModel {
   private items: IProduct[] = [];
@@ -16,11 +16,12 @@ export class ProductsModel {
     this.items = [...items];
     if (previousSelectedProduct) {
       this.selectedProduct =
-        this.items.find(item => item.id === previousSelectedProduct.id) ?? null;
+        this.items.find((item) => item.id === previousSelectedProduct.id) ??
+        null;
     }
-    this.events.emit('products:changed');
+    this.events.emit("products:changed");
     if (previousSelectedProduct !== this.selectedProduct) {
-        this.events.emit('product:selected');
+      this.events.emit("product:selected");
     }
   }
 
@@ -34,6 +35,6 @@ export class ProductsModel {
 
   setSelectedProduct(product: IProduct): void {
     this.selectedProduct = product;
-    this.events.emit('product:selected');
+    this.events.emit("product:selected");
   }
 }

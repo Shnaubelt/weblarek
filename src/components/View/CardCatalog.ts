@@ -1,7 +1,7 @@
-import { BaseCard } from './BaseCard';
-import { ICardActions, TCatalogCard } from '../../types/index';
-import { ensureElement } from '../../utils/utils';
-import { categoryMap, CDN_URL } from '../../utils/constants';
+import { BaseCard } from "./BaseCard";
+import { ICardActions, TCatalogCard } from "../../types/index";
+import { ensureElement } from "../../utils/utils";
+import { categoryMap, CDN_URL } from "../../utils/constants";
 
 export class CardCatalog extends BaseCard<TCatalogCard> {
   protected categoryElement: HTMLElement;
@@ -10,11 +10,17 @@ export class CardCatalog extends BaseCard<TCatalogCard> {
   constructor(container: HTMLElement, actions?: ICardActions) {
     super(container);
 
-    this.categoryElement = ensureElement<HTMLElement>('.card__category', this.container);
-    this.imageElement = ensureElement<HTMLImageElement>('.card__image', this.container);
+    this.categoryElement = ensureElement<HTMLElement>(
+      ".card__category",
+      this.container,
+    );
+    this.imageElement = ensureElement<HTMLImageElement>(
+      ".card__image",
+      this.container,
+    );
 
     if (actions?.onClick) {
-      this.container.addEventListener('click', actions.onClick);
+      this.container.addEventListener("click", actions.onClick);
     }
   }
 

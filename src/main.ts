@@ -44,7 +44,7 @@ const buyerModel = new BuyerModel(events);
 // Header
 const header = new Header(headerContainer, {
   onBasketClick: () => {
-    events.emit('header:basket-click');
+    events.emit("header:basket-click");
   },
 });
 header.counter = basketModel.getItemCount();
@@ -58,15 +58,11 @@ const modal = new Modal(modalContainer);
 // CardModalPreview
 const previewCard = new CardModalPreview(
   cloneTemplate<HTMLElement>(
-    ensureElement<HTMLTemplateElement>("#card-preview")
+    ensureElement<HTMLTemplateElement>("#card-preview"),
   ),
   {
     onClick: () => {
-      const product = productsModel.getSelectedProduct();
-
-      if (product) {
-        events.emit('preview:toggle-basket', product);
-      }
+      events.emit("preview:toggle-basket");
     },
   },
 );
@@ -75,7 +71,7 @@ const previewCard = new CardModalPreview(
 const basketElement = cloneTemplate<HTMLElement>(basketTemplate);
 const basketView = new Basket(basketElement, {
   onOrder: () => {
-    events.emit('basket:order');
+    events.emit("basket:order");
   },
 });
 
@@ -84,13 +80,13 @@ const orderElement = cloneTemplate<HTMLFormElement>(orderTemplate);
 
 const orderForm = new OrderForm(orderElement, {
   onPaymentChange: (payment) => {
-    events.emit('order:payment-change', {payment});
+    events.emit("order:payment-change", { payment });
   },
   onAddressChange: (address) => {
-    events.emit('order:address-change', {address});
+    events.emit("order:address-change", { address });
   },
   onSubmit: () => {
-    events.emit('order:submit');
+    events.emit("order:submit");
   },
 });
 
@@ -99,13 +95,13 @@ const contactsElement = cloneTemplate<HTMLFormElement>(contactsTemplate);
 
 const contactsForm = new ContactsForm(contactsElement, {
   onEmailChange: (email) => {
-    events.emit('contacts:email-change', {email});
+    events.emit("contacts:email-change", { email });
   },
   onPhoneChange: (phone) => {
-    events.emit('contacts:phone-change', {phone});
+    events.emit("contacts:phone-change", { phone });
   },
   onSubmit: () => {
-    events.emit('contacts:submit');
+    events.emit("contacts:submit");
   },
 });
 
@@ -114,21 +110,18 @@ const successElement = cloneTemplate<HTMLElement>(successTemplate);
 
 const success = new Success(successElement, {
   onClose: () => {
-    events.emit('success:close');
+    events.emit("success:close");
   },
 });
 
 // CardCatalog
 events.on("products:changed", () => {
   const cards = productsModel.getItems().map((product) => {
-    const card = new CardCatalog(
-      cloneTemplate<HTMLElement>(catalogTemplate),
-      {
-        onClick: () => {
-          events.emit('card:select', product);
-        },
+    const card = new CardCatalog(cloneTemplate<HTMLElement>(catalogTemplate), {
+      onClick: () => {
+        events.emit("card:select", product);
       },
-    );
+    });
 
     return card.render({
       title: product.title,
@@ -173,13 +166,15 @@ events.on("product:selected", () => {
 });
 
 // Выбор товара в каталоге
-events.on('card:select', (product: IProduct) => {
+events.on("card:select", (product: IProduct) => {
   productsModel.setSelectedProduct(product);
 });
 
 // Добавление или удаление товара из корзины
-events.on('preview:toggle-basket', (product: IProduct) => {
-  if (product.price === null) return;
+events.on("preview:toggle-basket", () => {
+  const product = productsModel.getSelectedProduct();
+
+  if (!product || product.price === null) return;
 
   if (basketModel.hasItem(product.id)) {
     basketModel.removeItem(product.id);
@@ -197,7 +192,7 @@ function updateBasket() {
 
     const card = new CardBasket(cardElement, {
       onClick: () => {
-        events.emit('basket:remove-item', {id: product.id});
+        events.emit("basket:remove-item", { id: product.id });
       },
     });
 
@@ -222,21 +217,21 @@ events.on("basket:changed", () => {
 });
 
 // Удаление товара из корзины
-events.on('basket:remove-item', ({id}: {id: string}) => {
+events.on("basket:remove-item", ({ id }: { id: string }) => {
   basketModel.removeItem(id);
 });
 
 // Открытие Basket
-events.on('header:basket-click', () => {
-    modal.render({
-        content: basketView.render(),
-    });
+events.on("header:basket-click", () => {
+  modal.render({
+    content: basketView.render(),
+  });
 
-    modal.openModal();
+  modal.openModal();
 });
 
 // Оформление заказа
-events.on('basket:order', () => {
+events.on("basket:order", () => {
   modal.render({
     content: orderForm.render(),
   });
@@ -245,34 +240,34 @@ events.on('basket:order', () => {
 });
 
 // Изменение способа оплаты
-events.on('order:payment-change', ({payment}: {payment: TPayment}) => {
-  buyerModel.setData({payment});
+events.on("order:payment-change", ({ payment }: { payment: TPayment }) => {
+  buyerModel.setData({ payment });
 });
 
 // Изменение адреса
-events.on('order:address-change', ({address}: {address: string}) => {
-  buyerModel.setData({address});
+events.on("order:address-change", ({ address }: { address: string }) => {
+  buyerModel.setData({ address });
 });
 
 // Отправка первой формы
-events.on('order:submit', () => {
+events.on("order:submit", () => {
   modal.render({
     content: contactsForm.render(),
   });
 });
 
 // Изменение электронной почты
-events.on('contacts:email-change', ({email}: {email: string}) => {
-  buyerModel.setData({email});
+events.on("contacts:email-change", ({ email }: { email: string }) => {
+  buyerModel.setData({ email });
 });
 
 // Изменение телефона
-events.on('contacts:phone-change', ({phone}: {phone: string}) => {
-  buyerModel.setData({phone});
+events.on("contacts:phone-change", ({ phone }: { phone: string }) => {
+  buyerModel.setData({ phone });
 });
 
 // Отправка второй формы
-events.on('contacts:submit', () => {
+events.on("contacts:submit", () => {
   const buyer = buyerModel.getData();
 
   if (!buyer.payment) {
@@ -308,7 +303,7 @@ events.on('contacts:submit', () => {
 });
 
 // Закрытие окна успешного заказа
-events.on('success:close', () => {
+events.on("success:close", () => {
   modal.closeModal();
 });
 
@@ -321,20 +316,20 @@ events.on("buyer:changed", () => {
     payment: buyer.payment,
     address: buyer.address,
     buttonDisabled: Boolean(errors.payment || errors.address),
-    error: [errors.payment, errors.address].filter(Boolean).join('. '),
+    error: [errors.payment, errors.address].filter(Boolean).join(". "),
   });
 
   contactsForm.render({
     email: buyer.email,
     phone: buyer.phone,
     buttonDisabled: Boolean(errors.email || errors.phone),
-    error: [errors.email, errors.phone].filter(Boolean).join('. '),
+    error: [errors.email, errors.phone].filter(Boolean).join(". "),
   });
 });
 
-events.emit('basket:changed');
+basketModel.clearBasket();
 
-events.emit('buyer:changed');
+buyerModel.clearData();
 
 // Загрузка товаров с сервера
 communication

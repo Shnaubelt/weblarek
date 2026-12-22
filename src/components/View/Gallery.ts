@@ -1,15 +1,15 @@
-import { Component } from '../base/Component';
-import { IGallery } from '../../types/index';
+import { Component } from "../base/Component";
+import { IGallery } from "../../types/index";
 
 export class Gallery extends Component<IGallery> {
-    protected catalogElement: HTMLElement;
+  protected catalogElement: HTMLElement;
 
-    constructor(container: HTMLElement) {
-        super(container);
-        this.catalogElement = container;
-    }
+  constructor(container: HTMLElement) {
+    super(container);
+    this.catalogElement = container;
+  }
 
-    set catalog(items: HTMLElement[]) {
-        this.catalogElement.replaceChildren(...items)
-    }
+  set catalog(items: HTMLElement[]) {
+    this.catalogElement.replaceChildren(...items);
+  }
 }
